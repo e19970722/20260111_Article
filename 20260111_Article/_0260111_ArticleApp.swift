@@ -11,7 +11,7 @@ import SwiftUI
 struct _0260111_ArticleApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ArticleView()
         }
     }
 }
