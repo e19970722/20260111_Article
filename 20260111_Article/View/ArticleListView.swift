@@ -12,8 +12,12 @@ struct ArticleListView: View {
     @EnvironmentObject private var articleVM: ArticleViewModel
     
     var body: some View {
-        ArticleCellView()
-            .environmentObject(articleVM)
+        LazyVStack {
+            ForEach(articleVM.articles, id: \.self) { article in
+                ArticleCellView(id: article)
+                    .environmentObject(articleVM)
+            }
+        }
     }
 }
 

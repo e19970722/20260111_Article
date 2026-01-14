@@ -11,12 +11,29 @@ struct ArticleCellView: View {
     
     @EnvironmentObject private var articleVM: ArticleViewModel
     
+    @State private var attachFullScreen: Bool = false
+    
+    var id: String
+    
     var body: some View {
-        AttachmentView(isFullScreen: $articleVM.isFullScreen)
+        VStack(spacing: 16) {
+            Text("123")
+                .frame(maxWidth: .infinity, alignment: .leading)
+            
+            AttachmentView(isFullScreen: $attachFullScreen, id: id)
+                .onTapGesture {
+                    withAnimation(.easeInOut)
+                    {
+                        articleVM.fullScreenID = id
+                    }
+                }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 20)
     }
 }
 
 #Preview {
-    ArticleCellView()
+    ArticleCellView(id: "")
         .environmentObject(ArticleViewModel())
 }

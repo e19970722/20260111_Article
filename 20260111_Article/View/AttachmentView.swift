@@ -10,7 +10,9 @@ import SwiftUI
 struct AttachmentView: View {
     
     @Binding var isFullScreen: Bool
-        
+    
+    var id: String
+    
     var body: some View {
         Image(.test)
             .resizable()
@@ -19,15 +21,9 @@ struct AttachmentView: View {
             .clipShape(RoundedRectangle(cornerRadius: 24))
             .scaleEffect(isFullScreen ? 2 : 1)
             .opacity(isFullScreen ? 0 : 1)
-            .onTapGesture {
-                withAnimation(.easeInOut)
-                {
-                    isFullScreen.toggle()
-                }
-            }
     }
 }
 
 #Preview {
-    AttachmentView(isFullScreen: .constant(false))
+    AttachmentView(isFullScreen: .constant(false), id: "")
 }
