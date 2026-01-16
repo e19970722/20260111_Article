@@ -23,7 +23,6 @@ struct ArticleView: View {
             if articleVM.fullScreenID != nil {
                 AttachmentFullScreenView(isFullScreen: $articleVM.isFullScreen)
                     .environmentObject(articleVM)
-                    .ignoresSafeArea()
             }
         }
     }
