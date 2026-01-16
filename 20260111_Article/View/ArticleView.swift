@@ -10,6 +10,7 @@ import SwiftUI
 struct ArticleView: View {
     
     @StateObject private var articleVM: ArticleViewModel
+    @Namespace private var animationNamespace
     
     init() {
         _articleVM = StateObject(wrappedValue: ArticleViewModel())
@@ -17,12 +18,15 @@ struct ArticleView: View {
     
     var body: some View {
         ZStack {
-            ArticleListView()
+            ArticleListView(namespace: animationNamespace)
                 .environmentObject(articleVM)
             
             if articleVM.isFullScreen && articleVM.fullScreenID != nil {
-                AttachmentFullScreenView(isFullScreen: $articleVM.isFullScreen)
-                    .environmentObject(articleVM)
+                AttachmentFullScreenView(
+                    isFullScreen: $articleVM.isFullScreen,
+                    namespace: animationNamespace
+                )
+                .environmentObject(articleVM)
             }
         }
     }

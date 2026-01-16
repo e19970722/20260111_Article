@@ -9,7 +9,10 @@ import SwiftUI
 
 struct AttachmentFullScreenView: View {
     
+    @EnvironmentObject private var articleVM: ArticleViewModel
     @Binding var isFullScreen: Bool
+    
+    var namespace: Namespace.ID
     
     @State var showActionBtns: Bool = true
     @State var offset: CGSize = .zero
@@ -24,30 +27,31 @@ struct AttachmentFullScreenView: View {
             Color.black
                 .opacity(opacityAmount)
             
-            Image(.test)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .clipShape(.rect(cornerRadius: isDragging ? 16.0 : 0.0))
-                .offset(offset)
-                .scaleEffect(1 + currentAmount)
-                .gesture(
-                    MagnificationGesture()
-                        .onChanged { value in
-                            currentAmount = value - 1
-                        }
-                        .onEnded { value in
-                            withAnimation(.spring) {
-                                currentAmount = 0
-
+            if let fullScreenID = articleVM.fullScreenID {
+                Image(.test)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .clipShape(.rect(cornerRadius: isDragging ? 16.0 : 0.0))
+                    .matchedGeometryEffect(id: fullScreenID, in: namespace)
+                    .offset(offset)
+                    .scaleEffect(1 + currentAmount)
+                    .gesture(
+                        MagnificationGesture()
+                            .onChanged { value in
+                                currentAmount = value - 1
                             }
-                        }
-                )
+                            .onEnded { value in
+                                withAnimation(.spring) {
+                                    currentAmount = 0
+
+                                }
+                            }
+                    )
+            }
         }
         .ignoresSafeArea()
         .simultaneousGesture(dragGesture)
         .simultaneousGesture(singleTapGesture)
-        .scaleEffect(isFullScreen ? 1 : 2)
-        .opacity(isFullScreen ? 1 : 0)
         .overlay(alignment: .topLeading) {
             if showActionBtns {
                 actionBtnsView
@@ -63,7 +67,8 @@ struct AttachmentFullScreenView: View {
 }
 
 #Preview {
-    AttachmentFullScreenView(isFullScreen: .constant(true))
+    @Namespace var animationNamespace
+    AttachmentFullScreenView(isFullScreen: .constant(true), namespace: animationNamespace)
 }
 
 extension AttachmentFullScreenView {

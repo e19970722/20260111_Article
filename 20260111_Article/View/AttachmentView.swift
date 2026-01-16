@@ -9,21 +9,20 @@ import SwiftUI
 
 struct AttachmentView: View {
     
-    @Binding var isFullScreen: Bool
-    
+    var namespace: Namespace.ID
     var id: String
     
     var body: some View {
         Image(.test)
             .resizable()
             .aspectRatio(contentMode: .fill)
+            .matchedGeometryEffect(id: id, in: namespace)
             .frame(width: 100, height: 100)
             .clipShape(RoundedRectangle(cornerRadius: 24))
-            .scaleEffect(isFullScreen ? 2 : 1)
-            .opacity(isFullScreen ? 0 : 1)
     }
 }
 
 #Preview {
-    AttachmentView(isFullScreen: .constant(false), id: "")
+    @Namespace var animationNamespace
+    AttachmentView(namespace: animationNamespace, id: "")
 }

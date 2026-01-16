@@ -10,11 +10,12 @@ import SwiftUI
 struct ArticleListView: View {
     
     @EnvironmentObject private var articleVM: ArticleViewModel
+    var namespace: Namespace.ID
     
     var body: some View {
         LazyVStack {
             ForEach(articleVM.articles, id: \.self) { article in
-                ArticleCellView(id: article)
+                ArticleCellView(id: article, namespace: namespace)
                     .environmentObject(articleVM)
             }
         }
@@ -22,6 +23,7 @@ struct ArticleListView: View {
 }
 
 #Preview {
-    ArticleListView()
+    @Namespace var animationNamespace
+    ArticleListView(namespace: animationNamespace)
         .environmentObject(ArticleViewModel())
 }
