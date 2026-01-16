@@ -7,16 +7,18 @@
 
 import SwiftUI
 
+import Kingfisher
+
 struct AttachmentView: View {
     
     var namespace: Namespace.ID
-    var id: String
+    var attachment: AttachmentImage
     
     var body: some View {
-        Image(.test)
+        KFImage(attachment.serverURL)
             .resizable()
             .aspectRatio(contentMode: .fill)
-            .matchedGeometryEffect(id: id, in: namespace)
+            .matchedGeometryEffect(id: attachment.id, in: namespace)
             .frame(width: 100, height: 100)
             .clipShape(RoundedRectangle(cornerRadius: 24))
     }
@@ -24,5 +26,6 @@ struct AttachmentView: View {
 
 #Preview {
     @Namespace var animationNamespace
-    AttachmentView(namespace: animationNamespace, id: "")
+    AttachmentView(namespace: animationNamespace,
+                   attachment: AttachmentImage(serverURL: URL(string: "https://fastly.picsum.photos/id/237/200/300.jpg?hmac=TmmQSbShHz9CdQm0NkEjx1Dyh_Y984R9LpNrpvH2D_U")!))
 }

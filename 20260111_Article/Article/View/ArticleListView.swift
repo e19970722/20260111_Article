@@ -14,8 +14,8 @@ struct ArticleListView: View {
     
     var body: some View {
         LazyVStack {
-            ForEach(articleVM.articles, id: \.self) { article in
-                ArticleCellView(id: article, namespace: namespace)
+            ForEach(articleVM.articles, id: \.id) { article in
+                ArticleCellView(article: article, namespace: namespace)
                     .environmentObject(articleVM)
             }
         }

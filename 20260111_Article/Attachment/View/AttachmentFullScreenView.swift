@@ -7,9 +7,11 @@
 
 import SwiftUI
 
+import Kingfisher
+
 struct AttachmentFullScreenView: View {
+    @EnvironmentObject private var attachVM: AttachmentViewModel
     
-    @EnvironmentObject private var articleVM: ArticleViewModel
     @Binding var isFullScreen: Bool
     
     var namespace: Namespace.ID
@@ -27,27 +29,13 @@ struct AttachmentFullScreenView: View {
             Color.black
                 .opacity(opacityAmount)
             
-            if let fullScreenID = articleVM.fullScreenID {
-                Image(.test)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .clipShape(.rect(cornerRadius: isDragging ? 16.0 : 0.0))
-                    .matchedGeometryEffect(id: fullScreenID, in: namespace)
-                    .offset(offset)
-                    .scaleEffect(1 + currentAmount)
-                    .gesture(
-                        MagnificationGesture()
-                            .onChanged { value in
-                                currentAmount = value - 1
-                            }
-                            .onEnded { value in
-                                withAnimation(.spring) {
-                                    currentAmount = 0
-
-                                }
-                            }
-                    )
+            TabView(selection: $attachVM.selectedID) {
+                ForEach(attachVM.attachments, id: \.id) { attachment in
+                    imageView(attachment: attachment)
+                        .tag(attachment.id)
+                }
             }
+            .tabViewStyle(.page(indexDisplayMode: .never))
         }
         .ignoresSafeArea()
         .simultaneousGesture(dragGesture)
@@ -55,12 +43,6 @@ struct AttachmentFullScreenView: View {
         .overlay(alignment: .topLeading) {
             if showActionBtns {
                 actionBtnsView
-            }
-        }
-        .onTapGesture {
-            withAnimation(.easeInOut)
-            {
-                isFullScreen.toggle()
             }
         }
     }
@@ -83,6 +65,31 @@ extension AttachmentFullScreenView {
                 .frame(width: 28, height: 28)
         }
         .padding(.all, 8)
+    }
+    
+    @ViewBuilder
+    private func imageView(attachment: AttachmentImage) -> some View {
+        if let url = attachment.serverURL {
+            KFImage(url)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .matchedGeometryEffect(id: attachment.id, in: namespace)
+                .clipShape(.rect(cornerRadius: isDragging ? 16.0 : 0.0))
+                .offset(offset)
+                .scaleEffect(1 + currentAmount)
+                .gesture(
+                    MagnificationGesture()
+                        .onChanged { value in
+                            currentAmount = value - 1
+                        }
+                        .onEnded { value in
+                            withAnimation(.spring) {
+                                currentAmount = 0
+
+                            }
+                        }
+                )
+        }
     }
     
     private var dragGesture: some Gesture {
